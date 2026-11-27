@@ -11,6 +11,19 @@ ready(function(){
     document.addEventListener('click',function(e){if(!m.hidden&&!e.target.closest('.fd-tr'))set(false)});
     addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
   }
+
+  /* counts come from the items themselves, so every summary adds up */
+  function n(sel){return [].filter.call(document.querySelectorAll(sel),function(e){return getComputedStyle(e).display!=='none'}).length}
+  function put(sel,re,v){[].forEach.call(document.querySelectorAll(sel),function(e){if(re.test(e.textContent))e.textContent=e.textContent.replace(re,v)})}
+  function recount(){
+    var nf=n('#film .it'),np=n('#photo .it'),no=n('#objects .it'),nj=n('#objects .it[data-cat="joio"]'),nd=n('#objects .it[data-cat="design"]');
+    if(nf){put('#film .ct,.sl small',/\d+ films/,nf+' films')}
+    if(np){put('#photo .ct,.sl small',/\d+ photographs/,np+' photographs')}
+    if(no){put('#objects .ct,.sl small',/\d+ works/,no+' works');
+      put('#objects p',/joio\.co ceramics \(\d+\) · carving \+ industrial \/ spatial design \(\d+\)/,'joio.co ceramics ('+nj+') · carving + industrial / spatial design ('+nd+')')}
+    document.documentElement.setAttribute('data-fd-counts',[nf,np,no,nj,nd].join(','));
+  }
+  recount();
   /* quiet scroll hint: home only, before the first scroll */
   var root=document.documentElement,p=document.createElement('i');
   p.className='fd-peek';p.setAttribute('aria-hidden','true');document.body.appendChild(p);
