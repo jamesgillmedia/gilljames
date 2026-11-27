@@ -166,3 +166,21 @@
 .ch.lv2 .stars{gap:12px 8px}
 .ch.lv2 .vis{overflow:hidden}
 .card .cc b,.ch.lv2 .cap b{overflow:hidden}
+/* front door 1126: phone bio reads in full, contact buttons sit below the text */
+@media (max-width:760px){#about-bio .bio{max-height:none!important;overflow:visible!important;-webkit-mask:none!important;mask:none!important}#about-bio>*:not(.bio){position:static!important;margin-top:18px!important;transform:none!important}}
+/* front door 1126: + menu beside list */
+.fd-tr{display:inline-flex;align-items:center;gap:8px;position:relative}
+.fd-plus{min-width:44px;padding:0;font:300 18px/1 Poppins,sans-serif;color:#e8e4dc;cursor:pointer}
+.fd-plusm{position:absolute;right:0;top:calc(100% + 8px);z-index:60;display:flex;flex-direction:column;gap:4px;padding:8px;border:1px solid var(--line);border-radius:14px;background:rgba(3,7,12,.92);min-width:150px}
+.fd-plusm[hidden]{display:none}
+.fd-plusm a{display:block;padding:10px 12px;border-radius:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#e8e4dc;text-decoration:none}
+.fd-plusm a:hover,.fd-plusm a:focus-visible{background:rgba(232,228,220,.08)}
+html[data-gj-c="red"] .fd-plus,html[data-gj-c="red"] .fd-plusm a{color:rgb(168,72,68)}
+/* front door 1126: quiet scroll hint. A thin breathing line at the bottom centre; gone on the first scroll */
+.fd-peek{position:fixed;left:50%;bottom:var(--fd-peek-b,24px);width:1px;height:22px;margin-left:-.5px;border-radius:1px;background:rgb(232,228,220);opacity:0;pointer-events:none;z-index:4;transition:opacity 1.2s ease}
+.fd-peek.on{opacity:.32;animation:fd-breathe 4.2s ease-in-out infinite}
+.fd-peek.gone{opacity:0!important;animation:none;transition:opacity .6s ease}
+.fd-peek.dot{width:3px;margin-left:-1.5px;border-radius:50%}
+.fd-peek.red{background:rgb(168,72,68)}
+@keyframes fd-breathe{0%,100%{opacity:.14}50%{opacity:.42}}
+@media (prefers-reduced-motion:reduce){.fd-peek.on{animation:none;opacity:.28}}

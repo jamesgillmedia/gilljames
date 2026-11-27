@@ -1,4 +1,4 @@
-/* tonight/fable-m4 · the mark's tune drawer (about-1113). Not a panel: no box, no card, no heavy ground.
+/* tonight/m4 · the mark's tune drawer (about-1113). Not a panel: no box, no card, no heavy ground.
    It is a small 3D object: planes at different depths (--z) that unfold out of the mark on the site's easing (cubic-bezier(.22,.7,.2,1)),
    lean a little with the pointer / finger (parallax from the depth), and fold back into the mark. Three looks on the dev switch:
    A constellation · B contact-sheet strip · C ghost. Active = warm white #e8e4dc; gold only on the ghost dial. Reduce Motion: a plain fade, same final state.

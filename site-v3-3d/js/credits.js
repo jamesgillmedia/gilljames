@@ -19,6 +19,10 @@ function paint(){
   if(/\[Gill writes\]/i.test(r))r='';
   if(cap&&cap.textContent!==c)cap.textContent=c;
   if(cred&&cred.textContent!==r)cred.textContent=r;
+  /* hide an empty caption or credits row on its own, never a bare label */
+  var dts=dl.querySelectorAll('dt');
+  if(dts[0]&&cap){var h0=!c;if(dts[0].hidden!==h0){dts[0].hidden=h0;cap.hidden=h0}}
+  if(dts[1]&&cred){var h1=!r;if(dts[1].hidden!==h1){dts[1].hidden=h1;cred.hidden=h1}}
   var empty=!c&&!r;
   if(dl.hidden!==empty)dl.hidden=empty;
   if(dl.classList.contains('has-copy')===empty)dl.classList.toggle('has-copy',!empty);
@@ -26,7 +30,11 @@ function paint(){
 function hook(){
   paint();
   var imm=document.querySelector('.imm');
-  if(imm&&!imm.__gjCred){imm.__gjCred=1;new MutationObserver(paint).observe(imm,{attributes:true,attributeFilter:['hidden','class']})}
+  if(imm&&!imm.__gjCred){imm.__gjCred=1;new MutationObserver(paint).observe(imm,{attributes:true,attributeFilter:['hidden','class']});
+    /* the player rewrites the title and re-shows the block on every work: paint again after it */
+    var t=imm.querySelector('.imm-t'),dl=imm.querySelector('.imm-c');
+    if(t)new MutationObserver(paint).observe(t,{childList:true,characterData:true,subtree:true});
+    if(dl)new MutationObserver(paint).observe(dl,{attributes:true,attributeFilter:['hidden']})}
   addEventListener('hashchange',paint);
   addEventListener('popstate',paint);
 }
