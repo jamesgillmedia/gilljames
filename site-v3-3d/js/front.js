@@ -16,11 +16,11 @@ ready(function(){
   function n(sel){return [].filter.call(document.querySelectorAll(sel),function(e){return getComputedStyle(e).display!=='none'}).length}
   function put(sel,re,v){[].forEach.call(document.querySelectorAll(sel),function(e){if(re.test(e.textContent))e.textContent=e.textContent.replace(re,v)})}
   function recount(){
-    var nf=n('#film .it'),np=n('#photo .it'),no=n('#objects .it'),nj=n('#objects .it[data-cat="joio"]'),nd=n('#objects .it[data-cat="design"]');
+    var nf=n('#film .it'),np=n('#photo .it'),no=n('#objects .it'),nj=n('#objects .it[data-cat="joio"]'),nd=n('#objects .it[data-cat="spaces"]');
     if(nf){put('#film .ct,.sl small',/\d+ films/,nf+' films')}
     if(np){put('#photo .ct,.sl small',/\d+ photographs/,np+' photographs')}
     if(no){put('#objects .ct,.sl small',/\d+ works/,no+' works');
-      put('#objects p',/joio\.co ceramics \(\d+\) · carving \+ industrial \/ spatial design \(\d+\)/,'joio.co ceramics ('+nj+') · carving + industrial / spatial design ('+nd+')')}
+      put('#objects p',/joio\.co ceramics \(\d+\) · (?:carving \+ industrial \/ spatial design|spaces) \(\d+\)/,'joio.co ceramics ('+nj+') · spaces ('+nd+')')}
     document.documentElement.setAttribute('data-fd-counts',[nf,np,no,nj,nd].join(','));
   }
   recount();

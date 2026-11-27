@@ -5,7 +5,7 @@
    Sound constellation (the sky sheet), not the column board. */
 (function(){
 'use strict';
-var RE=/^#sound\/wave(?:\/|$)/,BOARD=/^#sound(?:\/l[0-2])?$/,YT=/^#sound\/w4(?:\/|$)/,PLAYER=(function(){try{return new URL('sound/',location.href).href}catch(e){return 'sound/'}})(),RM=matchMedia('(prefers-reduced-motion: reduce)'),going=0,veil=null;
+var RE=/^#sound\/wave(?:\/|$)/,BOARD=/^#sound(?:\/l[0-2])?$/,YT=/^#sound\/w4(?:\/|$)/,PLAYER=(function(){try{return new URL(/\/site-v3-3d(?:\/|$)/.test(location.pathname)?'sound/':'site-v3-3d/sound/',location.href).href}catch(e){return 'sound/'}})(),RM=matchMedia('(prefers-reduced-motion: reduce)'),going=0,veil=null;
 function wantsPlayer(h){return RE.test(h)||BOARD.test(h)||YT.test(h)}
 function hashOf(u){try{return new URL(u,location.href).hash}catch(e){return ''}}
 function backHash(){return location.pathname+location.search+'#sky/sound'}

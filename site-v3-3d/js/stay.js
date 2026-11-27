@@ -7,14 +7,16 @@ function here(){
   if(/\/site-v3-3d(?:\/|$)/.test(p))return p.replace(/\/site-v3-3d\/.*$/,'/site-v3-3d/');
   return p.replace(/\/[^/]*$/,'/') ;
 }
+/* list/ and sound/ live in the site-v3-3d folder, also when this page is served at the root */
+function sub(){return /\/site-v3-3d(?:\/|$)/.test(location.pathname||'')?here():here()+'site-v3-3d/'}
 function rewrite(href){
   if(!href||/^(mailto:|tel:|https?:|\/{2})/i.test(href))return null;
   if(href.indexOf('site-v3-3d')!==-1)return null;
   var m;
-  if(href==='list/'||href==='list')return here()+'list/';
+  if(href==='list/'||href==='list')return sub()+'list/';
   m=href.match(/^(film|photo|objects|sound|about)\/#?(w\w+|wave)?$/);
   if(m){
-    if(m[1]==='sound'&&(!m[2]||m[2]==='wave'||m[2]==='w4'))return here()+'sound/';
+    if(m[1]==='sound'&&(!m[2]||m[2]==='wave'||m[2]==='w4'))return sub()+'sound/';
     if(m[2])return here()+'#'+m[1]+'/'+m[2];
     return here()+'#sky/'+m[1];
   }
